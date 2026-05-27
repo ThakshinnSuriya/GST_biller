@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- BUSINESS CARD -->
+    <div class="business-card" style="display: block;">
+
+        <div class="card-header">
+            <h1>Welcome, <span id="businessName">Add Your Business Name</span></h1>
+            <button class="edit-btn" id="editBusinessBtn">Edit Business</button>
+        </div>
+
+        <div class="business-content">
+            <p>Address: <span id="businessAddress">Add your Business Address</span></p>
+            <p>GST Number: <span id="businessGST">Add your GST Number</span></p>
+            <p>Phone Number: <span id="businessPhone">Add Your Phone Number</span></p>
+            <p>SAC Code: <span id="businessSacCode">Add Your SAC Code</span></p>
+        </div>
+
+    </div>
+
+    <!-- BUSINESS INPUT CARD -->
+    <div class="business-input-card" id="businessForm" style="display: none;">
+
+        <h2>Setup Your Business</h2>
+
+        <div class="input-group">
+            <label>Business Name</label>
+            <input type="text" id="BusinessNameInput" placeholder="e.g. Sharma Cabs Pvt Ltd">
+        </div>
+
+        <div class="input-group">
+            <label>Business Address</label>
+            <textarea id="BusinessAddressInput" rows="3" placeholder="Full address..."></textarea>
+        </div>
+
+        <div class="input-group">
+            <label>GST Number</label>
+            <input type="text" id="BusinessGstInput" placeholder="e.g. 33AABCU9603R1ZX">
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input type="text" id="BusinessPhoneNumberInput" placeholder="e.g. +91 98765 43210">
+        </div>
+
+        <div class="input-group">
+            <label>SAC Code</label>
+            <input type="number" id="BusinessSacCodeInput" placeholder="e.g. 996412">
+        </div>
+
+        <div class="form-error" id="businessError"></div>
+
+        <button id="saveBusinessBtn" class="save-btn">Save Business</button>
+
+    </div>
+
+    <!-- MIDDLE GRID -->
+    <div class="middle-grid">
+
+        <!-- CUSTOMERS -->
+        <div class="dashboard-card">
+
+            <div class="card-header">
+                <h2>Customers</h2>
+                <button class="add-btn" id="addCustomerBtn">+ Add</button>
+            </div>
+
+            <!-- CUSTOMER FORM -->
+            <div class="customer-form" id="customerForm" style="display:none;">
+
+                <div class="input-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="customerNameInput" placeholder="Full name">
+                </div>
+
+                <div class="input-group">
+                    <label>GST Number</label>
+                    <input type="text" id="customerGSTInput" placeholder="Optional">
+                </div>
+
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="userNameInput" placeholder="Short identifier">
+                </div>
+
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="customerPhoneInput" placeholder="+91 XXXXX XXXXX">
+                </div>
+
+                <div class="input-group">
+                    <label>Address</label>
+                    <textarea id="customerAddressInput" placeholder="Full address..."></textarea>
+                </div>
+
+                <div class="form-error" id="customerError"></div>
+
+                <button class="save-btn" id="saveCustomerBtn">Save Customer</button>
+
+            </div>
+
+            <!-- CUSTOMER LIST -->
+            <div class="search-box">
+                <input type="text" id="customerSearchInput" placeholder="Search by name, username or phone...">
+            </div>
+
+            <div class="card-body">
+                <div id="customerList">
+                    <p class="empty-text">No customers added yet</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CARS -->
+        <div class="dashboard-card">
+
+            <div class="card-header">
+                <h2>Cars &amp; Tariffs</h2>
+                <button class="add-btn" id="addCarBtn">+ Add</button>
+            </div>
+
+            <!-- CAR FORM -->
+            <div class="customer-form" id="carForm" style="display:none;">
+
+                <div class="input-group">
+                    <label>Vehicle Type</label>
+                    <input type="text" id="vehicleTypeInput" placeholder="e.g. Sedan, SUV, Tempo">
+                </div>
+
+                <div class="input-group">
+                    <label>Vehicle Number</label>
+                    <input type="text" id="vehicleNumberInput" placeholder="e.g. TN 45 AB 1234">
+                </div>
+
+                <div class="input-group">
+                    <label>Tariff Per Day (₹)</label>
+                    <input type="number" id="tariffPerDayInput" placeholder="0.00" min="0" step="0.01">
+                </div>
+
+                <div class="input-group">
+                    <label>Tariff Per KM (₹)</label>
+                    <input type="number" id="tariffPerKmInput" placeholder="0.00" min="0" step="0.01">
+                </div>
+
+                <div class="input-group">
+                    <label>Tariff Per Extra KM (₹)</label>
+                    <input type="number" id="tariffPerExtraKmInput" placeholder="0.00" min="0" step="0.01">
+                </div>
+
+                <div class="form-error" id="carError"></div>
+
+                <button class="save-btn" id="saveCarBtn">Save Vehicle</button>
+
+            </div>
+
+            <!-- SEARCH -->
+            <div class="search-box">
+                <input type="text" id="carSearchInput" placeholder="Search vehicles...">
+            </div>
+
+            <!-- CAR LIST -->
+            <div class="card-body">
+                <div id="carList">
+                    <p class="empty-text">No vehicles added yet</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BOTTOM DETAILS CARD -->
+    <div class="bottom-card" id="bottomCard" style="display:none;">
+
+        <div class="card-header">
+            <h2>Details</h2>
+            
+        </div>
+
+        <div id="customerDetailsView">
+            <p class="empty-text">Select a customer or vehicle to view details</p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

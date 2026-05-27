@@ -1,0 +1,51 @@
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+    font-family:Arial, sans-serif;
+
+    background:#eef4ff;
+}
+
+
+/* MAIN LAYOUT */
+
+.layout{
+
+    display:grid;
+
+    grid-template-columns:260px 1fr;
+
+    min-height:100vh;
+
+    transition:0.4s ease;
+
+    position: sticky; top: 0; height: 100vh;
+}
+
+
+/* COLLAPSED */
+
+.layout.collapsed{
+    grid-template-columns:80px 1fr;
+}
+
+
+/* MAIN CONTENT */
+
+.main-content{
+    padding:30px;
+
+    overflow:auto;
+}
+
+.no-transition,
+.no-transition * {
+    transition: none !important;
+}

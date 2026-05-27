@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}GST Billing{% endblock %}
+    </title>
+
+    <!-- Base CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+
+    <!-- Navbar CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Page CSS -->
+    {% block css %}{% endblock %}
+</head>
+
+<body>
+
+<div class="layout" id="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- LOGO SECTION -->
+        <div class="logo-section">
+
+            <button class="toggle-btn" onclick="toggleSidebar()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <h2 class="logo-text">
+                GST Billing
+            </h2>
+
+        </div>
+
+        <!-- NAVIGATION -->
+        <ul class="nav-links">
+
+            <!-- DASHBOARD -->
+            <li>
+                <a href="/">
+
+                    <span class="icon">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
+
+                    <span class="link-text">
+                        Dashboard
+                    </span>
+
+                </a>
+            </li>
+
+            <!-- INVOICE -->
+            <li>
+                <a href="/invoice">
+
+                    <span class="icon">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </span>
+
+                    <span class="link-text">
+                        Invoice
+                    </span>
+
+                </a>
+            </li>
+
+            <!-- HISTORY -->
+            <li>
+                <a href="/history">
+
+                    <span class="icon">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </span>
+
+                    <span class="link-text">
+                        History
+                    </span>
+
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/navbar.js') }}"></script>
+
+{% block js %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,702 @@
+{% extends "base.html" %}
+
+{% block title %}
+Create Invoice
+{% endblock %}
+
+{% block content %}
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/invoice.css') }}"
+>
+
+<div class="invoice-page">
+
+    <!-- =========================
+         TOP SECTION
+    ========================== -->
+
+    <div class="invoice-top">
+
+        <h1>Create Invoice</h1>
+
+    </div>
+
+
+
+    <form class="invoice-form" id="invoiceForm">
+
+        <!-- =========================
+             CUSTOMER SECTION
+        ========================== -->
+
+        <div class="invoice-card">
+
+            <h2>Customer Details</h2>
+
+            <div class="grid-2">
+
+                <div class="form-group">
+
+                    <label>Select Customer</label>
+
+                    <select
+                    id="customerSelect"
+                    name="customerSelect"
+                    >
+                        <option value="">
+                            Select Customer
+                        </option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Company Name</label>
+
+                    <input
+                    type="text"
+                    id="customerName"
+                    name="customerName"
+                    placeholder="Enter company name"
+                    required
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <div class="grid-2">
+
+                <div class="form-group">
+
+                    <label>Customer Name</label>
+
+                    <input
+                    type="text"
+                    id="customerUsername"
+                    name="customerUsername"
+                    placeholder="Enter customer name"
+                    required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>GST Number</label>
+
+                    <input
+                    type="text"
+                    id="customerGST"
+                    name="customerGST"
+                    placeholder="Enter GST number"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <div class="grid-2">
+
+                <div class="form-group">
+
+                    <label>Phone</label>
+
+                    <input
+                    type="text"
+                    id="customerPhone"
+                    name="customerPhone"
+                    placeholder="Enter phone number"
+                    required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Address</label>
+
+                    <input
+                    type="text"
+                    id="customerAddress"
+                    name="customerAddress"
+                    placeholder="Enter address"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             VEHICLE SECTION
+        ========================== -->
+
+        <div class="invoice-card">
+
+            <h2>Vehicle Details</h2>
+
+            <div class="grid-2">
+
+                <div class="form-group">
+
+                    <label>Select Vehicle</label>
+
+                    <select
+                    id="vehicleSelect"
+                    name="vehicleSelect"
+                    >
+                        <option value="">
+                            Select Vehicle
+                        </option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Vehicle Number</label>
+
+                    <input
+                    type="text"
+                    id="vehicleNumber"
+                    name="vehicleNumber"
+                    required
+                    >
+
+                </div>
+
+                
+
+            </div>
+
+
+
+            <div class="grid-3">
+
+                <div class="form-group">
+
+                    <label>Tariff Per Day</label>
+
+                    <input
+                    type="number"
+                    id="tariffPerDay"
+                    name="tariffPerDay"
+                    value="0"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Tariff Per KM</label>
+
+                    <input
+                    type="number"
+                    id="tariffPerKm"
+                    name="tariffPerKm"
+                    value="0"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Tariff Extra KM</label>
+
+                    <input
+                    type="number"
+                    id="tariffExtraKm"
+                    name="tariffExtraKm"
+                    value="0"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             JOURNEY DETAILS
+        ========================== -->
+
+        <div class="invoice-card">
+
+            <h2>Journey Details</h2>
+
+            <div class="grid-2">
+
+                <div class="form-group">
+
+                    <label>Bill No</label>
+
+                    <input
+                    type="text"
+                    id="billNo"
+                    name="billNo"
+                    readonly
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Place of Journey</label>
+
+                    <input
+                    type="text"
+                    id="journeyPlace"
+                    name="journeyPlace"
+                    placeholder="Enter journey place"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <div class="grid-2">
+
+                <div class="form-group">
+
+                    <label>Trip Date From</label>
+
+                    <input
+                    type="date"
+                    id="tripDateFrom"
+                    name="tripDateFrom"
+                    required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Trip Date To</label>
+
+                    <input
+                    type="date"
+                    id="tripDateTo"
+                    name="tripDateTo"
+                    required
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <div class="grid-3">
+
+                <div class="form-group">
+
+                    <label>Start KM</label>
+
+                    <input
+                    type="number"
+                    id="startKm"
+                    name="startKm"
+                    placeholder="Required"
+                    required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>End KM</label>
+
+                    <input
+                    type="number"
+                    id="endKm"
+                    name="endKm"
+                    placeholder="Required"
+                    required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Distance KM</label>
+
+                    <input
+                    type="number"
+                    id="distanceKm"
+                    name="distanceKm"
+                    readonly
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <div class="grid-3">
+
+                <div class="form-group">
+
+                    <label>Number of Days</label>
+
+                    <input
+                    type="number"
+                    id="numberOfDays"
+                    name="numberOfDays"
+                    placeholder="Required"
+                    required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Max KM Allowed Per Day</label>
+
+                    <input
+                    type="number"
+                    id="maxKmPerDay"
+                    name="maxKmPerDay"
+                    value="150"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Max Time Limit (Hours)</label>
+
+                    <input
+                    type="number"
+                    id="maxTimeLimit"
+                    name="maxTimeLimit"
+                    value="12"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <div class="grid-3">
+
+                <div class="form-group">
+
+                    <label>State Permit Charges</label>
+
+                    <input
+                    type="number"
+                    id="permitCharges"
+                    name="permitCharges"
+                    placeholder="Optional"
+                    value="0"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Parking Charges</label>
+
+                    <input
+                    type="number"
+                    id="parkingCharges"
+                    name="parkingCharges"
+                    placeholder="Optional"
+                    value="0"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Night Halt</label>
+
+                    <input
+                    type="number"
+                    id="nightHalt"
+                    name="nightHalt"
+                    placeholder="Optional"
+                    value="0"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <div class="grid-3">
+
+                <div class="form-group">
+
+                    <label>Driver Batta</label>
+
+                    <input
+                    type="number"
+                    id="driverBatta"
+                    name="driverBatta"
+                    placeholder="Optional"
+                    value="0"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Extra Time Charges: </label>
+
+                    <input
+                    type="number"
+                    id="extraTimeCharges"
+                    name="extraTimeCharges"
+                    placeholder="Optional"
+                    value="0"
+                    >
+
+                </div>
+                
+                <div class="form-group">
+
+                    <label>Waiting Charges: </label>
+
+                    <input
+                    type="number"
+                    id="waitingCharges"
+                    name="waitingCharges"
+                    placeholder="Optional"
+                    value="0"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>GST Type</label>
+
+                    <select
+                    id="gstType"
+                    name="gstType"
+                    required
+                    >
+                        <option value="">
+                            Select GST Type
+                        </option>
+
+                        <option value="ITC">
+                            ITC (12%)
+                        </option>
+
+                        <option value="NON_ITC">
+                            Non-ITC (5%)
+                        </option>
+
+                    </select>
+
+                </div>
+                <div class="form-group">
+
+                    <label>GST Mode</label>
+
+                    <select
+                    id="gstMode"
+                    name="gstMode"
+                    >
+
+                        <option value="">
+                            Select GST Mode
+                        </option>
+
+                        <option value="CGST_SGST">
+                            CGST + SGST
+                        </option>
+
+                        <option value="IGST">
+                            IGST
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Billing Type</label>
+
+                    <select
+                    id="billingType"
+                    name="billingType"
+                    required
+                    >
+                        <option value="">
+                            Select Billing Type
+                        </option>
+
+                        <option value="KM">
+                            Based on KM
+                        </option>
+
+                        <option value="DAY">
+                            Based on DAY
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             BILL SUMMARY
+        ========================== -->
+
+        <div class="invoice-card">
+
+            <h2>Bill Summary</h2>
+
+            <div class="grid-3">
+
+                <div class="form-group">
+
+                    <label>Subtotal</label>
+
+                    <input
+                    type="number"
+                    id="subTotal"
+                    name="subTotal"
+                    readonly
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>CGST</label>
+
+                    <input
+                    type="number"
+                    id="cgstAmount"
+                    readonly
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>SGST</label>
+
+                    <input
+                    type="number"
+                    id="sgstAmount"
+                    readonly
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>IGST</label>
+
+                    <input
+                    type="number"
+                    id="igstAmount"
+                    readonly
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>GST Amount</label>
+
+                    <input
+                    type="number"
+                    id="gstAmount"
+                    name="gstAmount"
+                    readonly
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Grand Total</label>
+
+                    <input
+                    type="number"
+                    id="grandTotal"
+                    name="grandTotal"
+                    readonly
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             ACTION BUTTONS
+        ========================== -->
+
+        <div class="invoice-action">
+
+            <button
+            type="button"
+            class="save-btn"
+            id="generateInvoiceBtn"
+            >
+                Generate Invoice
+            </button>
+
+        </div>
+
+    </form>
+
+
+
+    <!-- =========================
+         INVOICE PREVIEW
+    ========================== -->
+
+    <div
+    class="invoice-preview"
+    id="invoicePreview"
+    >
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+
+{% block js %}
+<script src="{{ url_for('static', filename='js/invoice.js') }}"></script>
+<script
+src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">
+</script>
+{% endblock %}

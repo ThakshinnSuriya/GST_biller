@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Invoice</title>
+
+    <link rel="stylesheet" href="/static/css/view.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <h1>Invoice Details</h1>
+        <div class="actions">
+            
+
+            <button onclick="printInvoice(invoice);">
+            Print Invoice
+            </button>
+
+            <button onclick="window.location.href='/history'">
+            ← Back
+        </button>
+        </div>
+        
+    </div>
+
+    <div id="invoiceContainer"></div>
+
+</div>
+<script src="/static/js/resuableInvoice.js"></script>
+<script src="/static/js/view.js"></script>
+
+</body>
+</html>

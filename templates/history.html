@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+    
+{% block title %}
+Invoice History
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="/static/css/history.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <div class="top-bar">
+        <h1>GST Invoice History</h1>
+
+        <button onclick="window.location.href='/'">
+            ← Back to Invoice
+        </button>
+    </div>
+
+    <div id="emptyState" class="empty-state" style="display:none;">
+        <h2>No invoices found</h2>
+        <p>Create your first invoice.</p>
+    </div>
+
+    <div class="table-wrapper">
+
+        <table id="historyTable">
+
+            <thead>
+                <tr>
+                    <th>Invoice No</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>GST Type</th>
+                    <th>Total (₹)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyBody">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="/static/js/history.js"></script>
+{% endblock %}
+
+
